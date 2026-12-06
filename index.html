@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color="black">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta property="og:title" content="Thomistic Kostas">
 <meta property="og:description" content="Official website of Thomistic Kostas. All works and all links in one place.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#12315f">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#d3d4d7;--card:#e4e5e8;--ink:#1f2023;--mute:#55575d;--line:#b9bbc0;--blue:#2f6bff;--blue2:#1f54d8;--btn:#2f6bff;--btn2:#1f54d8;--btntxt:#fff;
@@ -17,13 +17,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2b2e;--card:#35363a;--ink:#f1f2f4;--mute:#a6a8ae;--line:#4a4c52}}
 :root[data-theme="dark"]{--bg:#2a2b2e;--card:#35363a;--ink:#f1f2f4;--mute:#a6a8ae;--line:#4a4c52}
 .hero,body{transition:background .4s}
-:root[data-color="orange"]{--bg:#b84e08;--card:rgba(255,255,255,.14);--ink:#fff;--mute:#ffe3cf;--line:rgba(255,255,255,.3);--blue:#fff;--btn:#fff;--btn2:#ffe9d9;--btntxt:#7a3100;color-scheme:dark}
-:root[data-color="blue"]{--bg:#12315f;--card:rgba(255,255,255,.1);--ink:#fff;--mute:#b9cdee;--line:rgba(255,255,255,.22);--blue:#7fb0ff;--btn:#4d8dff;--btn2:#6da0ff;--btntxt:#fff;color-scheme:dark}
 :root[data-color="black"]{--bg:#0b0b0c;--card:#18191b;--ink:#f1f2f4;--mute:#9a9ca2;--line:#2c2d31;--blue:#4d8dff;--btn:#2f6bff;--btn2:#4d8dff;--btntxt:#fff;color-scheme:dark}
-.sw{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;display:flex;gap:8px;padding:8px 10px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.sw button{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);padding:0;cursor:pointer;transition:transform .2s}
-.sw button:hover{transform:scale(1.15)}
-.sw button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
 ::selection{background:var(--btn);color:var(--btntxt)}
 .link,.book{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .link::after{content:"";margin-left:auto;width:9px;height:9px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s,border-color .2s}
@@ -77,15 +71,8 @@ body.on-books #books{display:block}
 @keyframes rise2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script>try{var c=localStorage.getItem("tk-color");document.documentElement.setAttribute("data-color",c||"blue")}catch(e){document.documentElement.setAttribute("data-color","blue")}</script>
 </head>
 <body>
-<div class="sw" role="group" aria-label="Page color">
-  <button type="button" data-c="gray" style="background:#8a8c92" aria-label="Gray"></button>
-  <button type="button" data-c="orange" style="background:#e8720c" aria-label="Orange"></button>
-  <button type="button" data-c="blue" style="background:#2f6bff" aria-label="Blue"></button>
-  <button type="button" data-c="black" style="background:#111" aria-label="Black"></button>
-</div>
 <div id="home">
   <header class="hero"><img alt="" src="1540a23cdfc1d34065b7f55108df3ded.jpg"><h1>Thomistic Kostas</h1></header>
   <main>
@@ -117,18 +104,13 @@ body.on-books #books{display:block}
     <h2>Books</h2>
     <p class="desc" style="text-align:left;margin:0">The books of thomistic kostas, as PDFs.</p>
     <div class="book fade"><b>Tractatus de motu, actu et potentia</b><span>Disputed questions on motion, act and potency, and the A-theory of time.</span>
-      <div class="acts"><a class="act pri" href="tractatus.pdf" target="_blank" rel="noopener">Read</a><a class="act" href="tractatus.pdf" download>Download</a></div></div>
+      <div class="acts"><a class="act pri" href="tractatus.pdf" download>Download</a></div></div>
     <div class="book fade" style="animation-delay:.1s"><b>The Journey of the Intellect to the Comprehension of Being</b><span>A defense of Cardinal Cajetan on being and analogy.</span>
-      <div class="acts"><a class="act pri" href="journey.pdf" target="_blank" rel="noopener">Read</a><a class="act" href="journey.pdf" download>Download</a></div></div>
+      <div class="acts"><a class="act pri" href="journey.pdf" download>Download</a></div></div>
   </main>
 </div>
 <footer>Thomistic Kostas &middot; Konstantinos Mihaloudys</footer>
 <script>
-(function(){var r=document.documentElement,bs=document.querySelectorAll(".sw button");
-function set(c,save){r.setAttribute("data-color",c);var m=document.querySelector("meta[name=theme-color]");if(m)m.content={gray:"#2a2b2e",orange:"#b84e08",blue:"#12315f",black:"#0b0b0c"}[c]||"#12315f";bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===c)});
-if(save){try{localStorage.setItem("tk-color",c)}catch(e){}}}
-bs.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.c,true)})});
-set(r.getAttribute("data-color")||"blue",false)})();
 (function(){var im=document.querySelector(".hero img"),tk=false;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){im.style.transform="translateY("+Math.min(scrollY,400)*.25+"px) scale(1.04)";tk=false})},{passive:true})})();
