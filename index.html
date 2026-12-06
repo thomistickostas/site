@@ -58,8 +58,9 @@ main{max-width:620px;margin:0 auto;padding:8px 22px 56px}
 body.on-books #home{display:none}
 body.on-books #books{display:block}
 .top{max-width:620px;margin:0 auto;padding:24px 22px 0}
-.back{color:var(--mute);font-size:.95rem}
-.back:hover{color:var(--ink)}
+.hero-sm{height:clamp(200px,32vh,300px)}
+.hero .back{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 16px);left:18px;color:#fff;font-size:.95rem;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .back:hover{background:rgba(0,0,0,.55)}
 #books h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,7vw,2.8rem);margin:18px 0 6px}
 .book{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px;transition:transform .2s,border-color .2s}
 .book:hover{border-color:var(--blue)}
@@ -99,9 +100,8 @@ body.on-books #books{display:block}
 </div>
 
 <div id="books">
-  <div class="top"><a class="back" href="#">&larr; Back</a></div>
+  <header class="hero hero-sm"><img alt="" src="books.jpg"><a class="back" href="#">&larr; Back</a><h1>Books</h1></header>
   <main>
-    <h2>Books</h2>
     <p class="desc" style="text-align:left;margin:0">The books of thomistic kostas, as PDFs.</p>
     <div class="book fade"><b>Tractatus de motu, actu et potentia</b><span>Disputed questions on motion, act and potency, and the A-theory of time.</span>
       <div class="acts"><a class="act pri" href="tractatus.pdf" download>Download</a></div></div>
@@ -111,9 +111,9 @@ body.on-books #books{display:block}
 </div>
 <footer>Thomistic Kostas &middot; Konstantinos Mihaloudys</footer>
 <script>
-(function(){var im=document.querySelector(".hero img"),tk=false;
+(function(){var ims=document.querySelectorAll(".hero img"),tk=false;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){im.style.transform="translateY("+Math.min(scrollY,400)*.25+"px) scale(1.04)";tk=false})},{passive:true})})();
+addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){ims.forEach(function(im){im.style.transform="translateY("+Math.min(scrollY,400)*.25+"px) scale(1.04)"});tk=false})},{passive:true})})();
 function route(){var b=location.hash==="#books";document.body.classList.toggle("on-books",b);window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 </script>
