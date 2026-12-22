@@ -55,9 +55,9 @@ main{max-width:620px;margin:0 auto;padding:8px 22px 56px}
 .btn{display:inline-block;min-width:220px;padding:16px 40px;border-radius:999px;background:var(--btn);color:var(--btntxt);font-size:1.3rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s,background .2s,box-shadow .2s}
 .btn:hover{background:var(--btn2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
 .sub{display:block;margin-top:10px;font-size:.82rem;color:var(--mute)}
-#books{display:none}
-body.on-books #home{display:none}
-body.on-books #books{display:block}
+#books,#journey{display:none}
+body.on-books #home,body.on-journey #home{display:none}
+body.on-books #books,body.on-journey #journey{display:block}
 .top{max-width:620px;margin:0 auto;padding:24px 22px 0}
 .hero-sm{height:clamp(200px,32vh,300px)}
 .hero .back{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 16px);left:18px;color:#fff;font-size:.95rem;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -68,7 +68,13 @@ body.on-books #books{display:block}
 .book b{display:block;font-family:Georgia,serif;font-size:1.2rem;font-weight:400}
 .book span{display:block;color:var(--mute);font-size:.9rem;margin-top:4px}
 .book i{display:inline-block;margin-top:10px;font-style:normal;color:var(--blue);font-weight:600;font-size:.95rem}
-#books main{padding-top:0}
+#books main,#journey main{padding-top:0}
+.hero.hero-long{height:clamp(280px,40vh,360px)}
+.hero-long h1{font-size:clamp(1.7rem,5.5vw,2.8rem);line-height:1.25;padding:56px 24px 12px;max-width:760px;margin:0 auto;text-wrap:balance}
+#journey .book:hover{border-color:var(--line)}
+#journey h2{margin:18px 0 0;font:inherit;font-size:1rem;color:var(--mute)}
+.book .acts span.act.off{display:inline-block;margin:0;color:var(--mute);border-style:dashed}
+.act.off:hover{transform:none;background:none}
 .fade{animation:rise2 .6s both}
 @keyframes rise2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -107,7 +113,18 @@ body.on-books #books{display:block}
     <div class="book fade"><b>Quaestiones disputatae de motu, actu et potentia</b><span>Disputed questions on motion, act and potency, and the A-theory of time.</span>
       <div class="acts"><a class="act pri" href="Quaestiones_disputatae_de_motu_actu_et_potentia.pdf" download>Download</a></div></div>
     <div class="book fade" style="animation-delay:.1s"><b>The Journey of the Intellect to the Comprehension of Being</b><span>A defense of Cardinal Cajetan on being and analogy.</span>
+      <div class="acts"><a class="act pri" href="#journey">View</a></div></div>
+  </main>
+</div>
+
+<div id="journey">
+  <header class="hero hero-long"><img alt="" src="books.jpg"><a class="back" href="#books">&larr; Back</a><h1>The Journey of the Intellect to the Comprehension of Being</h1></header>
+  <main>
+    <h2>Choose a version to download.</h2>
+    <div class="book fade"><b>Full treatise</b><span>The complete defense of Cardinal Cajetan on being and analogy.</span>
       <div class="acts"><a class="act pri" href="The_journey_of_the_intellect_to_the_comprehension_of_being.pdf" download>Download</a></div></div>
+    <div class="book fade" style="animation-delay:.1s"><b>Summary</b><span>A shorter version of the treatise.</span>
+      <div class="acts"><span class="act off">Coming soon</span></div></div>
   </main>
 </div>
 <footer>Thomistic Kostas &middot; Konstantinos Mihaloudys</footer>
@@ -115,7 +132,7 @@ body.on-books #books{display:block}
 (function(){var ims=document.querySelectorAll(".hero img"),tk=false;
 if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
 addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){ims.forEach(function(im){im.style.transform="translateY("+Math.min(scrollY,400)*.25+"px) scale(1.04)"});tk=false})},{passive:true})})();
-function route(){var b=location.hash==="#books";document.body.classList.toggle("on-books",b);window.scrollTo(0,0)}
+function route(){var h=location.hash;document.body.classList.toggle("on-books",h==="#books");document.body.classList.toggle("on-journey",h==="#journey");window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
